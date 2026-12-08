@@ -1,0 +1,35 @@
+<!-- Content between markers will be preserved if codegen is rerun -->
+
+<launch>
+    <!-- LAUNCH ARGUMENTS - additions within these tags will be preserved when re-running Codegen -->
+    <!-- Declare launch arguments here, then reference them from a node's parameters, e.g.
+             <arg name="log_file" default="uros-demo.txt"/>
+         with, inside that node's config block:
+             <param name="log_file_name" value="$(var log_file)"/> -->
+    <!-- LAUNCH ARGUMENTS - additions within these tags will be preserved when re-running Codegen -->
+
+
+    <node pkg="isolette_cpp_pkg" exec="temp_sensor_temp_sensor_exe">
+        <!-- LAUNCH CONFIG temp_sensor_temp_sensor - additions within these tags will be preserved when re-running Codegen -->
+        <!-- LAUNCH CONFIG temp_sensor_temp_sensor - additions within these tags will be preserved when re-running Codegen -->
+    </node>
+
+
+    <node pkg="isolette_cpp_pkg" exec="operator_interface_operator_interface_exe">
+        <!-- LAUNCH CONFIG operator_interface_operator_interface - additions within these tags will be preserved when re-running Codegen -->
+        <!-- LAUNCH CONFIG operator_interface_operator_interface - additions within these tags will be preserved when re-running Codegen -->
+    </node>
+
+
+    <node pkg="isolette_cpp_pkg" exec="thermostat_thermostat_exe">
+        <!-- LAUNCH CONFIG thermostat_thermostat - additions within these tags will be preserved when re-running Codegen -->
+        <!-- LAUNCH CONFIG thermostat_thermostat - additions within these tags will be preserved when re-running Codegen -->
+    </node>
+
+
+    <node pkg="isolette_cpp_pkg" exec="heat_source_heat_source_exe">
+        <!-- LAUNCH CONFIG heat_source_heat_source - additions within these tags will be preserved when re-running Codegen -->
+        <!-- LAUNCH CONFIG heat_source_heat_source - additions within these tags will be preserved when re-running Codegen -->
+    </node>
+
+</launch>

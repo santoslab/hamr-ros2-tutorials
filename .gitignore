@@ -1,0 +1,16 @@
+# colcon workspace outputs
+**/hamr/ros/build/
+**/hamr/ros/install/
+**/hamr/ros/log/
+
+# Sireum / HAMR tooling
+**/.IR
+**/.aadlbin-gen/
+**/.settings/
+**/.bloop/
+**/out/
+**/.idea/
+**/.slang/*.json
+**/sysml-aadl-libraries/
+bin/build.cmd.jar
+bin/sireum*
