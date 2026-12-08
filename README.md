@@ -9,8 +9,8 @@ The tutorials follow the HAMR SysMLv2/Rust tutorials in [hamr-tutorials](https:/
 ### HAMR SysMLv2 with ROS 2 C++ Components Tutorials
 
 - Tutorial: Modifying an Existing HAMR SysMLv2/ROS 2 system (working with the Simple Isolette example)
-  - Part 1: Modifying an existing HAMR SysMLv2 model (adding a Display Temperature feature to the Simple Isolette model) — *in preparation*
-  - Part 2: Re-running code generation and modifying existing HAMR ROS 2 C++ components — *in preparation*
+  - Part 1: [Modifying an existing HAMR SysMLv2 model](./HAMR-SysMLv2-ROS2-Tutorials-Exercises/Ex-Simple-Isolette-ROS2-add-DT/01-Ex-Simple-Isolette-ROS2-add-Display-Temp-model.md) (adding a Display Temperature feature to the Simple Isolette model) — *draft*
+  - Part 2: [Re-running code generation and modifying existing HAMR ROS 2 C++ components](./HAMR-SysMLv2-ROS2-Tutorials-Exercises/Ex-Simple-Isolette-ROS2-add-DT/02-Ex-Simple-Isolette-ROS2-add-Display-Temp-code.md) (adding code for the Display Temperature feature, running the system, and observing it with `rqt_graph` and the `ros2` tools) — *draft*
 
 ### HAMR SysMLv2 with ROS 2 C++ Components Examples
 
