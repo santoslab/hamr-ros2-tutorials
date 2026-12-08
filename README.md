@@ -39,7 +39,7 @@ To regenerate the workspace after a model change, run `sysmlv2/bin/run-hamr.cmd`
 
 ## Checking a run
 
-`bin/check_isolette.py` checks the behavior of a Simple Isolette run from its log: the thermostat follows its GUMBO requirements, the temperature stays within the thermostat's assumed range of 95-104 °F, the heater switches at least three times each way, and the operator interface's set points follow the expected sequence. Capture the log from before the launch, and let the system run for at least 5 minutes after the last node starts:
+`bin/check_isolette.py` checks the behavior of a Simple Isolette run from its log: the thermostat follows its GUMBO requirements, the temperature stays within the thermostat's assumed range of 95-104 °F, the heater switches at least three times each way, and the operator interface's set points follow the expected sequence. Capture the log from before the launch, and let the system run for at least 5 minutes after the last of the sensor, thermostat and operator interface logs its first dispatch:
 
 ```bash
 cd HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/hamr/ros
@@ -53,4 +53,4 @@ To build, run and check an example in one step, use `bin/validate_isolette.py`. 
 bin/validate_isolette.py HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/hamr/ros
 ```
 
-It exits 0 when everything passes, 1 when a behavioral check fails, and 2 when the run itself fails (build, startup, a topic probe, capture, shutdown, an unreadable log) or is interrupted; the system is shut down in every case. The log goes to the workspace's `log/` folder unless you pass `--log`.
+It exits 0 when everything passes, 1 when a behavioral check fails, and 2 when the run itself fails (build, startup, a topic probe, capture, shutdown, an unreadable log) or is interrupted (Ctrl-C). In every case it shuts the system down before exiting, and reports any process that survives. The log goes to the workspace's `log/` folder unless you pass `--log`.

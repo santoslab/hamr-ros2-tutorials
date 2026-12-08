@@ -37,8 +37,15 @@ import sys
 import traceback
 
 
+class Malformed(ValueError):
+    """A record in the log that does not have the expected structure."""
+
+
 def _internal_error(exc_type, exc, tb):
-    traceback.print_exception(exc_type, exc, tb)
+    if issubclass(exc_type, (Malformed, OSError)):
+        print(f"ERROR: {exc}")
+    else:
+        traceback.print_exception(exc_type, exc, tb)
     print("ERROR: the log could not be checked (unreadable file or malformed record)")
     sys.stdout.flush()
     os._exit(2)
@@ -54,6 +61,21 @@ log = args[0]
 window_s = float(args[args.index("--window-s") + 1]) if "--window-s" in args else 300.0
 period_s = float(args[args.index("--period-s") + 1]) if "--period-s" in args else 1.0
 
+# Fields each record must carry; a record that lacks one is a malformed log (exit 2), not a failure
+REQUIRED = {
+    ("temp_sensor_temp_sensor", "dispatch"): ("dispatch", "mono_ns", "x", "pub", "heat"),
+    ("thermostat_thermostat", "dispatch"): ("dispatch", "mono_ns", "ct", "lower", "upper", "last", "cmd", "assm"),
+    ("thermostat_thermostat", "init"): ("mono_ns", "cmd"),
+    ("operator_interface_operator_interface", "dispatch"): ("dispatch", "mono_ns", "lower", "upper"),
+}
+INTS = {k: tuple(f for f in v if f in ("dispatch", "mono_ns", "pub", "ct", "lower", "upper"))
+        for k, v in REQUIRED.items()}
+
+
+def malformed(lineno, why):
+    raise Malformed(f"line {lineno}: malformed record: {why}")
+
+
 streams = {"temp_sensor_temp_sensor": [], "thermostat_thermostat": [],
            "operator_interface_operator_interface": []}
 inits = []
@@ -63,9 +85,25 @@ for lineno, line in enumerate(open(log, errors="replace"), 1):
         continue
     node, body = m.group(1), m.group(2)
     words = body.split()
-    rec = {"line": lineno, "kind": words[0]}
-    rec.update(dict(w.split("=", 1) for w in words if "=" in w))
-    if rec["kind"] == "init":
+    rec = {"line": lineno, "kind": words[0] if words else ""}
+    rec.update(dict(w.split("=", 1) for w in words[1:] if "=" in w))
+    kind = "init" if rec["kind"] == "init" else "dispatch" if rec["kind"].startswith("dispatch=") else None
+    if kind == "dispatch":
+        rec["dispatch"] = rec["kind"].split("=", 1)[1]
+    if kind is None or (kind == "init" and node != "thermostat_thermostat"):
+        malformed(lineno, f"unknown record kind {rec['kind']!r} from {node}")
+    for k in REQUIRED[(node, kind)]:
+        if k not in rec:
+            malformed(lineno, f"{node} {kind} record lacks {k}=")
+    for k in INTS[(node, kind)]:
+        if not re.fullmatch(r"-?\d+", rec[k]):
+            malformed(lineno, f"{k}={rec[k]} is not an integer")
+    for k in ("cmd", "last", "heat"):
+        if k in rec and rec[k] not in ("On", "Off"):
+            malformed(lineno, f"{k}={rec[k]} is not On or Off")
+    if "assm" in rec and rec["assm"] not in ("ok", "not_met"):
+        malformed(lineno, f"assm={rec['assm']} is not ok or not_met")
+    if kind == "init":
         inits.append((node, rec))
     else:
         streams[node].append(rec)
