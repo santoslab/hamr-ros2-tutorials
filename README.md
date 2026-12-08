@@ -21,6 +21,7 @@ The folder naming follows `hamr-tutorials`: `P` = periodic thread components, `D
     - the temperature sensor is a **closed-loop environment simulation**: it subscribes to the heater-command topic, so the air warms while the heater is on and cools while it is off (0.25 °F per 1 s dispatch, starting at 100 °F);
     - the operator interface fixes a bug in the Rust set-point simulation (`self.upper_desired_temp = 1` where `self.upper_desired_temp_trajectory = 1` is meant);
     - the thermostat checks its GUMBO assumptions at run time and keeps its last command while they do not hold, which covers the startup period before ROS discovery delivers the first inputs.
+- [HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution](./HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution): the solution of the tutorial above, adding a Display Temperature port from the thermostat to the operator interface. Its model matches the Rust solution `HAMR-SysMLv2-Rust-seL4-P-DP-Simple-Isolette-add-DT-solution` apart from the platform line.
 
 ## Requirements
 
