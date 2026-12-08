@@ -115,9 +115,11 @@ Then quit VS Code completely (close all its windows). From now on, **start VS Co
 
 ## 5. Check the Setup
 
-Get the tutorials (*how to get access to the repository is to be added*), then build and run the base project:
+Get the tutorials: clone the repository into your home folder. Then build and run the base project:
 
 ```bash
+cd ~
+git clone https://github.com/santoslab/hamr-ros2-tutorials.git
 cd hamr-ros2-tutorials/HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/hamr/ros
 make launch
 ```
@@ -125,7 +127,7 @@ make launch
 After a few seconds, the four nodes log a message every second. Stop them with Ctrl-C.
 
 Then check the editor (to verify):
-- from a new terminal, open the models with `code hamr-ros2-tutorials/HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/sysmlv2`, open `isolette-simple/Isolette.sysml`, and check that the SysML v2 syntax is highlighted. Open a single project like this, not the repository root: HAMR reads every SysML file in the open folders, and the root holds two projects, whose AADL libraries would be reported as duplicate definitions;
+- from a new terminal (which starts in your home folder), open the models with `code hamr-ros2-tutorials/HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/sysmlv2`, open `isolette-simple/Isolette.sysml`, and check that the SysML v2 syntax is highlighted. Open a single project like this, not the repository root: HAMR reads every SysML file in the open folders, and the root holds two projects, whose AADL libraries would be reported as duplicate definitions;
 - run "HAMR SysML Type Check" from the command palette (type "HAMR" to find it). It should report no problems;
 - open the project folder with `code hamr-ros2-tutorials/HAMR-SysMLv2-ROS2-Cpp-P-DP-Example`, after the `make launch` above has built it, and open one of the C++ files in `hamr/ros/src/isolette_cpp_pkg/src/user_code/`: the `#include` lines are not underlined, including those of the generated message headers, and code completion works for `rclcpp`. The C/C++ extension reads the include paths from `hamr/ros/build/compile_commands.json`, which every build writes; the project's `.vscode/settings.json` points it there, and limits the extension's symbol index (`.vscode/browse.vc.db`) to the workspace's `src` folder, instead of all of `/usr/include`, which would take about 1 GB. If you open another folder, or before the first build, the `#include` lines of the message headers are underlined, but the code still builds.
 
