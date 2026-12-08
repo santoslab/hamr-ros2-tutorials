@@ -36,3 +36,13 @@ make launch               # builds, then starts every node in this terminal; Ctr
 ```
 
 To regenerate the workspace after a model change, run `sysmlv2/bin/run-hamr.cmd` from the example's folder.
+
+## Checking a run
+
+`bin/check_isolette.py` checks the behavior of a Simple Isolette run from its log: the thermostat follows its GUMBO requirements, the temperature stays within the thermostat's assumed range of 95-104 °F, the heater switches at least three times each way, and the operator interface's set points follow the expected sequence. Capture the log from before the launch, and let the system run for at least 5 minutes after the last node starts:
+
+```bash
+cd HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/hamr/ros
+make launch 2>&1 | tee -i /tmp/isolette.log    # Ctrl-C after about 6 minutes; -i keeps tee writing
+../../../bin/check_isolette.py /tmp/isolette.log
+```
