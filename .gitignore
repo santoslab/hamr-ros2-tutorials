@@ -17,3 +17,9 @@ bin/sireum*
 
 # Python bytecode
 __pycache__/
+
+# VS Code files written per machine by the C/C++ and ROS 2 extensions
+# (each project's .vscode/settings.json is shared)
+**/.vscode/browse.vc.db*
+**/.vscode/c_cpp_properties.json
+**/.vscode/ipch/

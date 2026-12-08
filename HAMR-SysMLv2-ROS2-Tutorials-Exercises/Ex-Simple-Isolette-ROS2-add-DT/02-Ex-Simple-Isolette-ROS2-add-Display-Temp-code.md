@@ -49,7 +49,7 @@ The model carries its code generation configuration in a comment on the first li
 The options select the ROS 2 platform with nodes written in C++. They name the generated ROS 2 packages after `isolette` (for example `isolette_cpp_pkg`), and put the generated output in the `hamr` folder next to `sysmlv2` (the path `../../hamr` is relative to the folder of `Isolette.sysml`). On the ROS 2 platform, HAMR puts the colcon workspace in the `ros` subfolder of the output folder, so the workspace is `hamr/ros`.
 
 You can run code generation in either of two ways:
-- In VS Code, save your model files, then, with `Isolette.sysml` open in the editor, run the "HAMR SysML CodeGen" command from the command palette. A menu titled "HAMR CodeGen Target" asks for the target platform: choose `ros2`. Code generation then uses the configuration line above, whose `--platform` matches.
+- In VS Code, with the `sysmlv2` folder (or the project folder) open, as in Part 1, save your model files, then, with `Isolette.sysml` open in the editor, run the "HAMR SysML CodeGen" command from the command palette. A menu titled "HAMR CodeGen Target" asks for the target platform: choose `ros2`. Code generation then uses the configuration line above, whose `--platform` matches.
 - From a terminal, save your model files, then run the script that comes with the project, in the project folder:
 
   ```
@@ -154,6 +154,8 @@ A default-constructed `Temp` has `degrees` 0. You will come back to this in Acti
 ## Activity 3 - Updating the Functionality of the Thermostat
 
 Open `hamr/ros/src/isolette_cpp_pkg/src/user_code/thermostat_thermostat_src.cpp`. This is the thermostat's application code.
+
+To edit the C++ code in VS Code, open the project folder (`code .` in it). Its `.vscode/settings.json` points the C/C++ extension at `hamr/ros/build/compile_commands.json`, which every build writes, for the include paths. Until you rebuild (Activity 5), the extension does not know the new message types and APIs that code generation just added, and may underline them; the build itself is not affected.
 
 HAMR application code is organized into "entry points":
 * `initialize` is called once, when the node starts;

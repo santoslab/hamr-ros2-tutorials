@@ -78,7 +78,9 @@ The folder contains:
 - `hamr/ros/`: the ROS 2 colcon workspace that HAMR generated from the models, with the C++ application code already filled in;
 - `requirements/`: the system's requirements.
 
-Open the `sysmlv2` subfolder in VS Code to work on Part 1.
+Open the `sysmlv2` subfolder in VS Code to work on Part 1 (for example, `code sysmlv2` in the project folder). Opening the whole project folder also works.
+
+**Open only one project.** HAMR's type checking and code generation read every SysML file in the folders open in VS Code. If the open folder contains more than one project (for example, the root of this tutorial repository, which holds both the starting project and the solution), HAMR finds each project's copy of the AADL libraries and reports their definitions as duplicates. Open a single project's folder, or its `sysmlv2` folder, instead.
 
 Use VS Code to make the changes below to the model and to run the HAMR type checker.
 

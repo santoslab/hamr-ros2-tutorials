@@ -3,6 +3,12 @@ project(isolette_cpp_pkg)
 
 # Content between markers will be preserved if codegen is rerun
 
+# Export compile commands (build/isolette_cpp_pkg/compile_commands.json with colcon's default
+# layout) for editors' include paths, unless the build sets CMAKE_EXPORT_COMPILE_COMMANDS itself
+if("${CMAKE_EXPORT_COMPILE_COMMANDS}" STREQUAL "")
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+endif()
+
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
