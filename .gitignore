@@ -14,3 +14,6 @@
 **/sysml-aadl-libraries/
 bin/build.cmd.jar
 bin/sireum*
+
+# Python bytecode
+__pycache__/

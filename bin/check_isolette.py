@@ -27,10 +27,24 @@ single `init` record) and applies these checks:
      simulation's sequence with its upper-trajectory bug fixed, and
      lower <= upper on every step (ASSM_LDT_LE_UDT).
 
-Exits 0 when every check passes; otherwise prints each failure and exits 1.
+Exits 0 when every check passes; prints each failure and exits 1 when a check
+fails; exits 2 when the log cannot be read or a record is malformed (so callers
+can tell a broken run from a behavioral failure).
 """
+import os
 import re
 import sys
+import traceback
+
+
+def _internal_error(exc_type, exc, tb):
+    traceback.print_exception(exc_type, exc, tb)
+    print("ERROR: the log could not be checked (unreadable file or malformed record)")
+    sys.stdout.flush()
+    os._exit(2)
+
+
+sys.excepthook = _internal_error
 
 LO, HI = 95, 104  # ASSM_CT_Range: Temp_Lower_Bound() .. Temp_Upper_Bound()
 REC = re.compile(r"\[(\w+)\]: REC (.*)$")

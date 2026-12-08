@@ -46,3 +46,11 @@ cd HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/hamr/ros
 make launch 2>&1 | tee -i /tmp/isolette.log    # Ctrl-C after about 6 minutes; -i keeps tee writing
 ../../../bin/check_isolette.py /tmp/isolette.log
 ```
+
+To build, run and check an example in one step, use `bin/validate_isolette.py`. It builds the workspace, launches it on its own `ROS_DOMAIN_ID` with DDS discovery limited to this machine, waits for every node, takes one sample from each data topic, captures the 5-minute observation window, checks that every node is still running, shuts the system down, and runs the checker. `--regen` regenerates the workspace first (needs `SIREUM_HOME`) and checks that your code is unchanged. The domain is random unless you pass `--domain-id`; give runs that overlap on one machine distinct values. The isolation settings apply to the default DDS middleware, not to Zenoh:
+
+```bash
+bin/validate_isolette.py HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/hamr/ros
+```
+
+It exits 0 when everything passes, 1 when a behavioral check fails, and 2 when the run itself fails (build, startup, a topic probe, capture, shutdown, an unreadable log) or is interrupted; the system is shut down in every case. The log goes to the workspace's `log/` folder unless you pass `--log`.
