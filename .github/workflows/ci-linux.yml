@@ -1,0 +1,117 @@
+name: Linux
+
+# Regenerates every project with the Sireum built from kekinian master, then
+# builds, runs and checks it on ROS 2 Jazzy (bin/build.cmd, which runs
+# bin/validate_isolette.py --regen on each project).  Modeled on hamr-tutorials'
+# ci-linux.yml.
+#
+# This is the workflow that owns the repository update: it is handed branch_name,
+# and bin/build.cmd pushes what change detection finds to that branch.
+on:
+  workflow_call:
+    inputs:
+      branch_name:
+        required: true
+        type: string
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    # A plain Ubuntu 24.04 container rather than the runner itself, as HAMR codegen's
+    # Ros2Tests CI does: on the runner image the ROS build failed with
+    # "ModuleNotFoundError: No module named 'ament_package'" (Jan 2026), and a vanilla
+    # image avoids whatever the runner's Python setup changed.
+    container:
+      image: ubuntu:24.04
+    permissions:
+      contents: write
+    name: HAMR-ROS2
+    steps:
+      - name: Install required tools
+        run: |
+          # git before the checkout, so that it is a real clone that bin/build.cmd can
+          # commit and push from
+          apt-get update -y
+          DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y git wget curl zip unzip build-essential python3
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Checkout kekinian
+        uses: actions/checkout@v7
+        with:
+          repository: sireum/kekinian
+          path: kekinian
+          submodules: recursive
+      - name: Cache Java
+        id: cache-java
+        uses: actions/cache@v6
+        with:
+          path: kekinian/bin/linux/java
+          key: ${{ runner.os }}-${{ hashFiles('kekinian/versions.properties') }}-java
+      - name: Cache Scala
+        id: cache-scala
+        uses: actions/cache@v6
+        with:
+          path: kekinian/bin/scala
+          key: ${{ runner.os }}-${{ hashFiles('kekinian/versions.properties') }}-scala
+      - name: Cache Coursier
+        id: cache-coursier
+        uses: actions/cache@v6
+        with:
+          path: cache/coursier
+          key: ${{ runner.os }}-${{ hashFiles('kekinian/versions.properties') }}-coursier
+          # A versions.properties change otherwise starts from an empty cache and
+          # downloads every artifact from Maven Central at once, which it rate limits
+          # (HTTP 429).  Falling back to the newest earlier coursier cache fetches just
+          # what changed.
+          restore-keys: ${{ runner.os }}-
+      - name: Install ROS 2 Jazzy
+        run: |
+          DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y software-properties-common
+          add-apt-repository -y universe
+          apt-get update -y
+          # The tag comes from the releases/latest redirect rather than the API, whose
+          # unauthenticated rate limit GitHub's runners share.
+          ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ros-infrastructure/ros-apt-source/releases/latest)
+          export ROS_APT_SOURCE_VERSION=${ROS_APT_SOURCE_VERSION##*/}
+          case "$ROS_APT_SOURCE_VERSION" in
+            ''|latest) echo "::error::could not determine the latest ros-apt-source release"; exit 1 ;;
+          esac
+          curl -fL -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+          dpkg -i /tmp/ros2-apt-source.deb
+          apt-get update -y
+          DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y ros-dev-tools ros-jazzy-ros-base
+      - name: Test
+        env:
+          branch_name: ${{ inputs.branch_name }}
+        run: |
+          export COURSIER_CACHE=$GITHUB_WORKSPACE/cache/coursier
+          cd $GITHUB_WORKSPACE
+
+          # The workspace belongs to the runner's user, not the container's root
+          git config --global --add safe.directory '*'
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+
+          export SIREUM_HOME=$GITHUB_WORKSPACE/kekinian
+          export PATH=${SIREUM_HOME}/bin:${PATH}
+
+          ${SIREUM_HOME}/bin/build.cmd setup
+          rm -rf ${SIREUM_HOME}/.git
+          rm -rf ${SIREUM_HOME}/out
+
+          sireum -v
+
+          git clone --depth 1 https://github.com/santoslab/sysml-aadl-libraries.git sysml-aadl-libraries
+          # Remove .git to save space and to prevent actions/checkout post-job
+          # cleanup from mistaking this for a submodule
+          rm -rf sysml-aadl-libraries/.git
+          export SYSML_AADL_LIBRARIES=$(pwd)/sysml-aadl-libraries
+
+          bin/build.cmd
+      - name: Upload the run logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validate-logs
+          path: '*/hamr/ros/log/validate-*.log'
+          if-no-files-found: ignore

@@ -1,0 +1,46 @@
+name: Updater
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 0'  # every Sunday at 12AM
+
+jobs:
+  linux:
+    uses: ./.github/workflows/ci-linux.yml
+    with:
+      branch_name: '${{ github.run_id }}-${{github.run_attempt}}'
+
+  updateRepo:
+    runs-on: ubuntu-latest
+    needs: [linux]
+    permissions:
+      contents: write
+    env:
+      branch_name: ${{ github.run_id }}-${{github.run_attempt}}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Update
+        run: |
+          echo "Welcome to the updater - looking for $branch_name"
+
+          # If we get to this point then the linux workflow passed.  If it created a
+          # new branch, it detected codegen differences that passed every check, so
+          # rebase that branch onto main and delete it.
+
+          git pull --all
+          ret=0
+          git ls-remote --exit-code --heads origin $branch_name >/dev/null 2>&1 || ret=$?
+
+          # if ret is 0 then the remote branch exists
+          if [[ "${ret}" == '0' ]]; then
+            git checkout $branch_name
+            git pull
+            git checkout main
+            git rebase $branch_name
+            git push
+            git push origin --delete $branch_name
+          else
+            echo "Remote branch $branch_name does not exist -- ie. no codegen changes detected"
+          fi

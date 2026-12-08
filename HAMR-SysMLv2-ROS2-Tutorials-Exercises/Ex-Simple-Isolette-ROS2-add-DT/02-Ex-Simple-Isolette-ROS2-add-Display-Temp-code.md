@@ -32,7 +32,7 @@ The Rust version of this exercise also adds unit tests for the two components, u
 
 ## Solution Files
 
-The completed models and code from Parts 1 and 2 of this exercise are in the folder [`HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution`](../../HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution) of this repository. Try each activity on your own first, then compare your result with the solution.
+The completed models and code from Parts 1 and 2 of this exercise are in the folder [`HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution`](../../HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution) of this repository, or in this [zip file](../../zips/HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution.zip). Try each activity on your own first, then compare your result with the solution.
 
 ## Activity 1 - Rerunning HAMR Code Generation
 

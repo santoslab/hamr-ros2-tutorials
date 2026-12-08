@@ -65,7 +65,7 @@ The updated architecture adds four ports, which carry the communication across a
 
 ## Starting Files
 
-The starting project (the SysMLv2 models and the ROS 2 C++ implementation) is in the folder [`HAMR-SysMLv2-ROS2-Cpp-P-DP-Example`](../../HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/) of this repository. Copy this folder (the *folder* itself, not just its contents) into your personal git repository. In these instructions, the *project folder* is your copy of this folder, and paths are relative to it unless they say otherwise. If your copy of `hamr/ros` contains `build`, `install` or `log` folders (left by an earlier build), delete them. Then, before your first commit, add these lines to your repository's `.gitignore` (create it if needed), so that the build outputs you produce in Part 2 stay out of git:
+The starting project (the SysMLv2 models and the ROS 2 C++ implementation) is in the folder [`HAMR-SysMLv2-ROS2-Cpp-P-DP-Example`](../../HAMR-SysMLv2-ROS2-Cpp-P-DP-Example/) of this repository. Instead of cloning or downloading the whole repository, you can also download just this folder as a [zip file](../../zips/HAMR-SysMLv2-ROS2-Cpp-P-DP-Example.zip). Copy this folder (the *folder* itself, not just its contents) into your personal git repository. In these instructions, the *project folder* is your copy of this folder, and paths are relative to it unless they say otherwise. If your copy of `hamr/ros` contains `build`, `install` or `log` folders (left by an earlier build), delete them. Then, before your first commit, add these lines to your repository's `.gitignore` (create it if needed), so that the build outputs you produce in Part 2 stay out of git:
 
 ```
 **/hamr/ros/build/
@@ -88,7 +88,7 @@ As you work, you may consult the documentation on SysMLv2 and the CodeIVE in the
 
 ## Solution Files
 
-The completed models and code from Parts 1 and 2 of this exercise are in the folder [`HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution`](../../HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution) of this repository. Try each activity on your own first, then compare your result with the solution. Before you start Part 2, check your updated SysML files against the solution's: code generation in Part 2 depends on them.
+The completed models and code from Parts 1 and 2 of this exercise are in the folder [`HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution`](../../HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution) of this repository, or in this [zip file](../../zips/HAMR-SysMLv2-ROS2-Cpp-P-DP-Simple-Isolette-add-DT-solution.zip). Try each activity on your own first, then compare your result with the solution. Before you start Part 2, check your updated SysML files against the solution's: code generation in Part 2 depends on them.
 
 The [solution video for the Rust version of Part 1](https://drive.google.com/file/d/1GzoQmxeQd72UV8O71Yg7af8jNdXG9dVL/view?usp=sharing) is a useful guide to the model edits, which are the same here. The editor and the platform setup in the video differ.
 

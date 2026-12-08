@@ -14,7 +14,7 @@ The tutorials follow the HAMR SysMLv2/Rust tutorials in [hamr-tutorials](https:/
 
 ### HAMR SysMLv2 with ROS 2 C++ Components Examples
 
-The folder naming follows `hamr-tutorials`: `P` = periodic thread components, `DP` = data ports only.
+The folder naming follows `hamr-tutorials`: `P` = periodic thread components, `DP` = data ports only. Each example can also be downloaded on its own as a zip file from [`zips`](./zips).
 
 - [HAMR-SysMLv2-ROS2-Cpp-P-DP-Example](./HAMR-SysMLv2-ROS2-Cpp-P-DP-Example): the Simple Isolette, the starting point for the tutorial above.
   - The behavior mirrors the Rust example `HAMR-SysMLv2-Rust-seL4-P-DP-Example`, with three deliberate differences, each documented in the component's source file:
@@ -37,6 +37,10 @@ make launch               # builds, then starts every node in this terminal; Ctr
 ```
 
 To regenerate the workspace after a model change, run `sysmlv2/bin/run-hamr.cmd` from the example's folder.
+
+## Continuous integration
+
+CI (`.github/workflows`) builds Sireum from kekinian master, then runs `bin/build.cmd` on Ubuntu 24.04 with ROS 2 Jazzy. For each example, the script regenerates the workspace from the model and checks that the user code is unchanged, builds it, runs it for 5 minutes and checks the run (`bin/validate_isolette.py --regen`), then rebuilds its zip. Changes that pass are pushed to a branch, which the workflow rebases onto `main`. `bin/build.cmd zip-only` rebuilds just the zips, for example after editing an example by hand.
 
 ## Checking a run
 

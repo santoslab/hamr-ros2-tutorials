@@ -4,6 +4,9 @@
 **/hamr/ros/log/
 
 # Sireum / HAMR tooling
+# (CI checks kekinian out, and keeps its coursier cache, in the repository folder)
+/kekinian/
+/cache/
 **/.IR
 **/.aadlbin-gen/
 **/.settings/
