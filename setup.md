@@ -12,17 +12,16 @@ This page describes the quickest way to get all of these: a ready-made virtual m
 
 ## 1. Get the Virtual Machine Image
 
-The image runs Ubuntu 24.04 with ROS 2 Jazzy desktop, VS Code, Terminator and gnome-terminal. There are two versions. Use the one that matches your computer's processor:
-- **arm64**, for Apple Silicon Macs and other ARM computers;
-- **amd64**, for Intel and AMD computers.
+The image runs Ubuntu 24.04 with ROS 2 Jazzy desktop, VS Code, Terminator and gnome-terminal, and runs in VMware: VMware Fusion on a Mac, VMware Workstation on Windows or Linux. There are two versions. Download the one that matches your computer's processor from its Google Drive folder:
+- **amd64**, for Intel and AMD computers: [amd64 image](https://drive.google.com/drive/folders/1L4dJwqVEjbQ0xhfh7V7dmU1zATVVlhlC?usp=drive_link);
+- **arm64**, for Apple Silicon Macs and other ARM computers: [arm64 image](https://drive.google.com/drive/folders/1_8WENy2vxfHA9Aw5Q8OXY5ejUUtqjsPQ?usp=drive_link).
 
-Download it from one of these Google Drive folders (one holds each version; *which is which is to be noted*):
-- [folder 1](https://drive.google.com/drive/folders/1L4dJwqVEjbQ0xhfh7V7dmU1zATVVlhlC?usp=sharing)
-- [folder 2](https://drive.google.com/drive/folders/1_8WENy2vxfHA9Aw5Q8OXY5ejUUtqjsPQ?usp=drive_link)
+The image is large. To import it:
+1. Download the zip file from the folder, and unzip it. It contains a single file, the image (`.ova`).
+2. In VMware, choose **File > Open...**, and select the `.ova` file.
+3. Start the VM, and log in as user `ros2`, password `ros2`. The readme in each Drive folder has these details too.
 
-The image is large. *(To be added: the VM software it needs and how to import it.)*
-
-Start the VM and open a terminal. All the commands on this page run in the VM.
+Open a terminal in the VM. All the commands on this page run in the VM.
 
 ## 2. Set Up ROS 2 in Every Terminal
 
