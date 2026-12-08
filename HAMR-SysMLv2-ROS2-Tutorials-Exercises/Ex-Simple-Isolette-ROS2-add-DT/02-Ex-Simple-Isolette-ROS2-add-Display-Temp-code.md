@@ -49,7 +49,7 @@ The model carries its code generation configuration in a comment on the first li
 The options select the ROS 2 platform with nodes written in C++. They name the generated ROS 2 packages after `isolette` (for example `isolette_cpp_pkg`), and put the generated output in the `hamr` folder next to `sysmlv2` (the path `../../hamr` is relative to the folder of `Isolette.sysml`). On the ROS 2 platform, HAMR puts the colcon workspace in the `ros` subfolder of the output folder, so the workspace is `hamr/ros`.
 
 You can run code generation in either of two ways:
-- In VS Code, with `Isolette.sysml` open, run the "HAMR SysML CodeGen" command from the command palette. It asks for the target platform: choose ROS 2. It then uses the configuration line above, whose `--platform` matches.
+- In VS Code, save your model files, then, with `Isolette.sysml` open in the editor, run the "HAMR SysML CodeGen" command from the command palette. A menu titled "HAMR CodeGen Target" asks for the target platform: choose `ros2`. Code generation then uses the configuration line above, whose `--platform` matches.
 - From a terminal, save your model files, then run the script that comes with the project, in the project folder:
 
   ```
@@ -58,14 +58,15 @@ You can run code generation in either of two ways:
 
   The script calls `sireum hamr sysml codegen` with the same options as the configuration line. It needs `SIREUM_HOME` to be set.
 
-As code generation runs, it lists the files it writes. Near the end you will see lines such as:
+As code generation runs, it lists the files it writes. In VS Code, successful code generation ends with the message:
 
 ```
-- File exists, will not overwrite: .../hamr/ros/readme.md
-- File exists, will not overwrite: .../hamr/ros/Makefile
+info: Code generation successful!
 ```
 
-HAMR never overwrites a file that is meant for you to edit, once it exists. The Makefile and the workspace readme are written only once. Your application code (described below) is never overwritten.
+The terminal script prints its list in a different form (lines starting with `- Wrote:`) and no final message; check that it ends without an error.
+
+HAMR does not overwrite the files that are meant for you to edit. The Makefile and the workspace readme are written only once: the script's list says "File exists, will not overwrite" for them. The application code files (described below) are kept as they are, and in the user headers your additions between the markers are kept. Activity 2 shows how to confirm this with git.
 
 ## Activity 2 - Commit the Results of Code Generation to Git and Observe the Results
 

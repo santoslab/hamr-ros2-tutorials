@@ -25,8 +25,8 @@ The folder naming follows `hamr-tutorials`: `P` = periodic thread components, `D
 
 ## Requirements
 
-- Ubuntu 24.04 with ROS 2 Jazzy (desktop), or the Jazzy VM image (see the setup page, *in preparation*)
-- The latest [Sireum](https://sireum.org) release, with `SIREUM_HOME` set
+- Ubuntu 24.04 with ROS 2 Jazzy (desktop), or the Jazzy VM image (see the [setup page](./setup.md), *draft*)
+- [Sireum](https://sireum.org), with `SIREUM_HOME` set: for now built from source, as the [setup page](./setup.md) describes
 
 ## Building and running an example
 

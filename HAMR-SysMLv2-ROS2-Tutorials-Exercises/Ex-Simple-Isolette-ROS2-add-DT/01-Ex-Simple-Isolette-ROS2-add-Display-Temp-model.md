@@ -29,10 +29,10 @@ Some familiarity with ROS 2 helps in Part 2: nodes, topics, publishers and subsc
 You need:
 - ROS 2 Jazzy (desktop), installed in `/opt/ros/jazzy`, with `colcon` and a C++ compiler;
 - `rqt_graph` and a graphical desktop, for one activity in Part 2;
-- the latest Sireum release, with `SIREUM_HOME` set;
+- Sireum (for now built from source), with `SIREUM_HOME` set;
 - VS Code with the Sireum extension.
 
-The setup page (*in preparation*) describes the Jazzy VM image, which has all of these.
+The [setup page](../../setup.md) (*draft*) describes how to get all of these, starting from a Jazzy VM image.
 
 ### Using a Git Repository
 
@@ -124,7 +124,7 @@ Note: on the ROS 2 platform, the three connections together form one path from t
 
 ## Activity 4 - Run HAMR Type Check on the Models
 
-* **Task:** In VS Code, run the "HAMR Type Checking" command from the command palette to check that the models are well-formed before code generation. (It saves your files first.) Make sure that no problems are reported.
+* **Task:** Save your model files. Then, in VS Code, run the "HAMR SysML Type Check" command from the command palette (type "HAMR" to find it) to check that the models are well-formed before code generation. Make sure that no problems are reported.
 
 You can also run the type checker from a terminal, in the `sysmlv2` folder:
 
