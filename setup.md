@@ -61,7 +61,7 @@ git clone --recursive https://github.com/sireum/kekinian $HOME/Applications/Sire
 $HOME/Applications/Sireum/bin/build.cmd setup
 ```
 
-*(Maintainer note: this works only once the ROS 2 codegen changes, hamr/codegen 1376d2f4, are pushed and the kekinian master branch points to them. Then name a known-good kekinian revision here, and the build time and disk space measured on the VM.)*
+*(Maintainer note: kekinian master has the needed ROS 2 codegen changes since kekinian 7f53cae1, which points to hamr/codegen 966b7c3b (data-port defaults, c7717255, and the compile-commands export) and runtime 66c8b111 (the `sireum setup vscode` fix). A clone of master, as above, gets them. Still to add: the build time and disk space measured on the VM.)*
 
 To update a source build later:
 
